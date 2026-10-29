@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Original project archive (source files are tracked directly)
+/CP.zip
