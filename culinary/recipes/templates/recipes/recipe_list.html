@@ -2,10 +2,17 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Кулинарные рецепты</title>
+    <title>{{ page_title|default:"Кулинарные рецепты" }}</title>
 </head>
 <body>
-    <h1>Кулинарные рецепты</h1>
+    <h1>{{ page_title|default:"Кулинарные рецепты" }}</h1>
+    <p>
+        <a href="{% url 'recipe_list' %}">Все рецепты</a>
+
+        {% if user.is_authenticated and user.role == "enthusiast" %}
+            <a href="{% url 'favorite_list' %}">Моё избранное</a>
+        {% endif %}
+    </p>
     {% if user.is_authenticated %}
         <p>Вы вошли как {{ user.username }}</p>
 
@@ -15,6 +22,14 @@
         </form>
     {% else %}
         <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
+
+    {% if user.is_authenticated and user.role == "chef" %}
+        <p>
+            <a href="{% url 'recipe_create' %}">Добавить рецепт</a>
+            <a href="{% url 'my_recipes' %}">Мои рецепты</a>
+            <a href="{% url 'category_list' %}">Категории</a>
+        </p>
     {% endif %}
     
     {% for recipe in recipes %}
@@ -30,7 +45,7 @@
             <p>Время приготовления — {{ recipe.cooking_time }} мин.</p>
         </article>
     {% empty %}
-        <p>Рецептов пока нет.</p>
+        <p>В этом списке пока нет рецептов.</p>
     {% endfor %}
 </body>
 </html>

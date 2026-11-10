@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Категории</title>
+</head>
+<body>
+    <h1>Категории</h1>
+    <p><a href="{% url 'category_create' %}">Добавить категорию</a></p>
+    <ul>
+        {% for category in categories %}
+            <li>
+                {{ category.name }}
+                <a href="{% url 'category_edit' category.pk %}">Редактировать</a>
+            </li>
+        {% empty %}
+            <li>Категорий пока нет.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'recipe_list' %}">К рецептам</a>
+</body>
+</html>
