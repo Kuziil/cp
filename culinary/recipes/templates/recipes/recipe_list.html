@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кулинарные рецепты</title>
+</head>
+<body>
+    <h1>Кулинарные рецепты</h1>
+    {% if user.is_authenticated %}
+        <p>Вы вошли как {{ user.username }}</p>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Выйти</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
+    
+    {% for recipe in recipes %}
+        <article>
+            <h2>
+                <a href="{% url 'recipe_detail' recipe.pk %}">
+                    {{ recipe.title }}
+                </a>
+            </h2>
+            <p>{{ recipe.description }}</p>
+            <p>Категория — {{ recipe.category.name }}</p>
+            <p>Автор — {{ recipe.author.username }}</p>
+            <p>Время приготовления — {{ recipe.cooking_time }} мин.</p>
+        </article>
+    {% empty %}
+        <p>Рецептов пока нет.</p>
+    {% endfor %}
+</body>
+</html>
