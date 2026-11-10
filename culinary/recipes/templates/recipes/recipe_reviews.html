@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отзывы к моим рецептам</title>
+</head>
+<body>
+    <h1>Отзывы к моим рецептам</h1>
+
+    {% for comment in comments %}
+        <article>
+            <h2>
+                <a href="{% url 'recipe_detail' comment.recipe_id %}">
+                    {{ comment.recipe.title }}
+                </a>
+            </h2>
+            <p>
+                {{ comment.author.username }}
+                — {{ comment.created_at|date:"d.m.Y H:i" }}
+            </p>
+            {{ comment.text|linebreaks }}
+        </article>
+    {% empty %}
+        <p>К вашим рецептам пока нет отзывов.</p>
+    {% endfor %}
+
+    <a href="{% url 'my_recipes' %}">Мои рецепты</a>
+    <a href="{% url 'recipe_list' %}">Все рецепты</a>
+</body>
+</html>

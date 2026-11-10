@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from accounts.models import User
 from .forms import CategoryForm, CommentForm, FeedbackForm, RecipeFilterForm, RecipeForm
-from .models import Category, Recipe, Favorite
+from .models import Category, Comment, Recipe, Favorite
 # Create your views here.
 
 def feedback(request):
@@ -20,6 +20,24 @@ def feedback(request):
         form = FeedbackForm()
 
     return render(request, "recipes/feedback.html", {"form": form})
+
+
+@login_required
+def recipe_reviews(request):
+    if request.user.role != User.Role.CHEF:
+        return HttpResponseForbidden(
+            "Отзывы к своим рецептам доступны шеф-поварам."
+        )
+
+    comments = Comment.objects.filter(
+        recipe__author=request.user,
+    ).select_related("recipe", "author").order_by("-created_at", "-pk")
+
+    return render(
+        request,
+        "recipes/recipe_reviews.html",
+        {"comments": comments},
+    )
 
 
 @login_required

@@ -5,6 +5,7 @@ urlpatterns = [
     path("", views.recipe_list, name="recipe_list"),
     path("feedback/", views.feedback, name="feedback"),
     path("my-recipes/", views.my_recipes, name="my_recipes"),
+    path("recipe-reviews/", views.recipe_reviews, name="recipe_reviews"),
     path("my-comments/", views.my_comments, name="my_comments"),
     path("categories/", views.category_list, name="category_list"),
     path("categories/create/", views.category_create, name="category_create"),
