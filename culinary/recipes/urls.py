@@ -3,7 +3,9 @@ from . import views
 
 urlpatterns = [
     path("", views.recipe_list, name="recipe_list"),
+    path("feedback/", views.feedback, name="feedback"),
     path("my-recipes/", views.my_recipes, name="my_recipes"),
+    path("my-comments/", views.my_comments, name="my_comments"),
     path("categories/", views.category_list, name="category_list"),
     path("categories/create/", views.category_create, name="category_create"),
     path("categories/<int:pk>/edit/", views.category_edit, name="category_edit"),

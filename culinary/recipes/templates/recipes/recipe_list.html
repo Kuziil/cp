@@ -8,13 +8,16 @@
     <h1>{{ page_title|default:"Кулинарные рецепты" }}</h1>
     <p>
         <a href="{% url 'recipe_list' %}">Все рецепты</a>
+        <a href="{% url 'feedback' %}">Обратная связь</a>
 
         {% if user.is_authenticated and user.role == "enthusiast" %}
             <a href="{% url 'favorite_list' %}">Моё избранное</a>
+            <a href="{% url 'my_comments' %}">Мои комментарии</a>
         {% endif %}
     </p>
     {% if user.is_authenticated %}
         <p>Вы вошли как {{ user.username }}</p>
+        <p><a href="{% url 'profile_edit' %}">Мой профиль</a></p>
 
         <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
@@ -32,6 +35,14 @@
         </p>
     {% endif %}
     
+    {% if filter_form %}
+        <form method="get" action="{% url 'recipe_list' %}">
+            {{ filter_form.as_p }}
+            <button type="submit">Применить</button>
+            <a href="{% url 'recipe_list' %}">Сбросить</a>
+        </form>
+    {% endif %}
+
     {% for recipe in recipes %}
         <article>
             <h2>

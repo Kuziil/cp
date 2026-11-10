@@ -1,11 +1,43 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponseForbidden
+from django.contrib import messages
+from django.db.models import Count
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from accounts.models import User
-from .forms import CategoryForm, CommentForm, RecipeForm
+from .forms import CategoryForm, CommentForm, FeedbackForm, RecipeFilterForm, RecipeForm
 from .models import Category, Recipe, Favorite
 # Create your views here.
+
+def feedback(request):
+    if request.method == "POST":
+        form = FeedbackForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Спасибо! Ваше сообщение сохранено.")
+            return redirect("feedback")
+    else:
+        form = FeedbackForm()
+
+    return render(request, "recipes/feedback.html", {"form": form})
+
+
+@login_required
+def my_comments(request):
+    if request.user.role != User.Role.ENTHUSIAST:
+        return HttpResponseForbidden(
+            "Эта страница доступна любителям кулинарии."
+        )
+
+    comments = request.user.comments.select_related("recipe").order_by(
+        "-created_at", "-pk",
+    )
+    return render(
+        request,
+        "recipes/my_comments.html",
+        {"comments": comments},
+    )
+
 
 @login_required
 def category_list(request):
@@ -58,15 +90,33 @@ def category_edit(request, pk):
 
 
 def recipe_list(request):
+    filter_form = RecipeFilterForm(request.GET)
     recipes = Recipe.objects.select_related(
         "author",
         "category",
     ).order_by("title")
 
+    if filter_form.is_valid():
+        category = filter_form.cleaned_data["category"]
+        max_time = filter_form.cleaned_data["max_time"]
+        sort = filter_form.cleaned_data["sort"]
+
+        if category:
+            recipes = recipes.filter(category=category)
+        if max_time is not None:
+            recipes = recipes.filter(cooking_time__lte=max_time)
+
+        if sort == "time":
+            recipes = recipes.order_by("cooking_time", "title", "pk")
+        elif sort == "popular":
+            recipes = recipes.annotate(
+                favorite_count=Count("favorites"),
+            ).order_by("-favorite_count", "title", "pk")
+
     return render(
         request,
         "recipes/recipe_list.html",
-        {"recipes": recipes},
+        {"recipes": recipes, "filter_form": filter_form},
     )
 
 def recipe_detail(request, pk):
