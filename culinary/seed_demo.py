@@ -9,6 +9,56 @@ import os
 import django
 
 
+def seed_feedback():
+    """Добавляет примеры обращений после подключения Django через setup()."""
+    from recipes.models import Feedback
+
+    feedback_data = [
+        {
+            "name": "Мария Соколова",
+            "email": "maria.demo@example.com",
+            "subject": "Уточнение времени приготовления супа",
+            "text": "В рецепте овощного супа указано 35 минут.\nЭто общее время вместе с нарезкой овощей или только время варки?",
+        },
+        {
+            "name": "Алексей Петров",
+            "email": "alexey.demo@example.com",
+            "subject": "Предложение добавить постные блюда",
+            "text": "Пользуюсь подборкой рецептов для ужина. Было бы удобно добавить категорию «Постные блюда».\nСпасибо за сайт!",
+        },
+        {
+            "name": "Елена Иванова",
+            "email": "elena.demo@example.com",
+            "subject": "Отзыв о запечённых яблоках",
+            "text": "Приготовила яблоки по вашему рецепту. Всё получилось с первого раза.\nДобавила немного изюма, семье понравилось.",
+        },
+        {
+            "name": "Дмитрий Орлов",
+            "email": "dmitry.demo@example.com",
+            "subject": "Вопрос о замене ингредиентов",
+            "text": "Подскажите, можно ли заменить обычное молоко растительным в омлете? Есть ли рекомендации по пропорциям?",
+        },
+        {
+            "name": "Анна Кузнецова",
+            "email": "anna.demo@example.com",
+            "subject": "Предложение для поиска рецептов",
+            "text": "Фильтр по времени помогает выбирать быстрые блюда. Хотелось бы также искать рецепты по названию или ингредиенту.",
+        },
+    ]
+
+    created_count = 0
+    for data in feedback_data:
+        # Email и тема позволяют найти тот же пример при повторном запуске.
+        feedback, created = Feedback.objects.get_or_create(
+            email=data["email"],
+            subject=data["subject"],
+            defaults={"name": data["name"], "text": data["text"]},
+        )
+        feedback.full_clean()
+        created_count += int(created)
+    return created_count
+
+
 def main():
     # Скрипт запускается отдельно от manage.py, поэтому подключаем Django сами.
     # Python добавляет папку скрипта в путь поиска модулей, где находится config.
@@ -124,7 +174,10 @@ def main():
             favorite, _ = Favorite.objects.get_or_create(user=reader, recipe=recipe)
             favorite.full_clean()
 
+        created_feedback = seed_feedback()
+
     print(f"Наполнение завершено. Новых рецептов: {created_recipes}.")
+    print(f"Новых обращений: {created_feedback}.")
     print("Тестовые аккаунты: demo_chef и demo_reader.")
     print("Пароль новых аккаунтов: CulinaryDemo2026!")
     print("Для входа в админку используйте своего суперпользователя.")

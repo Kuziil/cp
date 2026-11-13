@@ -7,6 +7,7 @@ from django.views.decorators.http import require_POST
 from accounts.models import User
 from .forms import CategoryForm, CommentForm, FeedbackForm, RecipeFilterForm, RecipeForm
 from .models import Category, Comment, Recipe, Favorite
+from .notifications import notify_recipe_created, notify_new_comment
 # Create your views here.
 
 def feedback(request):
@@ -157,6 +158,8 @@ def recipe_detail(request, pk):
             comment.author = request.user
             comment.recipe = recipe
             comment.save()
+            
+            notify_new_comment(comment)
 
             return redirect("recipe_detail", pk=recipe.pk)
     else:
@@ -258,6 +261,8 @@ def recipe_create(request):
             recipe = form.save(commit=False)
             recipe.author = request.user
             recipe.save()
+
+            notify_recipe_created(recipe)
 
             return redirect("recipe_detail", pk=recipe.pk)
     else:

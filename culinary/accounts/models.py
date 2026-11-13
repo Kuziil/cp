@@ -8,6 +8,7 @@ class User(AbstractUser):
         ENTHUSIAST = "enthusiast", "Любитель кулинарии"
 
     role = models.CharField(
+        verbose_name="Роль",
         max_length=10,
         choices=Role.choices,
         default=Role.ENTHUSIAST,

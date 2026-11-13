@@ -6,4 +6,9 @@ admin.site.register(Category)
 admin.site.register(Recipe)
 admin.site.register(Comment)
 admin.site.register(Favorite)
-admin.site.register(Feedback)
+
+
+@admin.register(Feedback)
+class FeedbackAdmin(admin.ModelAdmin):
+    list_display = ("subject", "name", "email", "created_at")
+    readonly_fields = ("created_at",)
