@@ -87,7 +87,7 @@ def main():
             },
         )
         reader, reader_created = User.objects.get_or_create(
-            username="demo_reader",
+            username="фф",
             defaults={
                 "first_name": "Иван",
                 "email": "reader@example.com",
