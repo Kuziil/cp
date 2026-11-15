@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Мои комментарии</title>
-</head>
-<body>
-    <h1>Мои комментарии</h1>
+{% extends "recipes/base.html" %}
+
+{% block title %}Мои комментарии{% endblock %}
+
+{% block content %}
+<h1>Мои комментарии</h1>
 
     {% for comment in comments %}
         <article>
@@ -23,5 +21,4 @@
 
     <a href="{% url 'recipe_list' %}">Все рецепты</a>
     <a href="{% url 'favorite_list' %}">Моё избранное</a>
-</body>
-</html>
+{% endblock %}

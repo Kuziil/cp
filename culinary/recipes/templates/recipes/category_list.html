@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Категории</title>
-</head>
-<body>
-    <h1>Категории</h1>
+{% extends "recipes/base.html" %}
+
+{% block title %}Категории{% endblock %}
+
+{% block content %}
+<h1>Категории</h1>
     <p><a href="{% url 'category_create' %}">Добавить категорию</a></p>
     <ul>
         {% for category in categories %}
@@ -18,5 +16,4 @@
         {% endfor %}
     </ul>
     <a href="{% url 'recipe_list' %}">К рецептам</a>
-</body>
-</html>
+{% endblock %}

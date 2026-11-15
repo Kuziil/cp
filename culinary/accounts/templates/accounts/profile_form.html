@@ -1,14 +1,9 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Мой профиль</title>
-</head>
-<body>
-    <h1>Мой профиль</h1>
-    {% for message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
+{% extends "recipes/base.html" %}
+
+{% block title %}Мой профиль{% endblock %}
+
+{% block content %}
+<h1>Мой профиль</h1>
 
     <form method="post">
         {% csrf_token %}
@@ -17,5 +12,4 @@
     </form>
 
     <a href="{% url 'recipe_list' %}">К рецептам</a>
-</body>
-</html>
+{% endblock %}

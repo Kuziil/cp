@@ -1,16 +1,10 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Обратная связь</title>
-</head>
-<body>
-    <h1>Обратная связь</h1>
-    <p>Отправьте отзыв о сайте или рецептах.</p>
+{% extends "recipes/base.html" %}
 
-    {% for message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
+{% block title %}Обратная связь{% endblock %}
+
+{% block content %}
+<h1>Обратная связь</h1>
+    <p>Отправьте отзыв о сайте или рецептах.</p>
 
     <form method="post">
         {% csrf_token %}
@@ -19,5 +13,4 @@
     </form>
 
     <a href="{% url 'recipe_list' %}">К рецептам</a>
-</body>
-</html>
+{% endblock %}

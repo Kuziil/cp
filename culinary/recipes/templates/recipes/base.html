@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Кулинарные рецепты{% endblock %} · Вкус дома</title>
+    <link rel="stylesheet" href="{% static 'recipes/css/style.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#content">Перейти к содержимому</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'recipe_list' %}">Вкус дома<span>Рецепты, которыми хочется делиться</span></a>
+            <nav aria-label="Основная навигация">
+                <a href="{% url 'recipe_list' %}">Рецепты</a>
+                <a href="{% url 'feedback' %}">Обратная связь</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile_edit' %}">{{ user.username }}</a>
+                    <form class="logout-form" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="button-secondary" type="submit">Выйти</button>
+                    </form>
+                {% else %}
+                    <a class="button" href="{% url 'login' %}">Войти</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    {% if user.is_authenticated %}
+        <nav class="container personal-nav" aria-label="Личный кабинет">
+            {% if user.role == "chef" %}
+                <a href="{% url 'recipe_create' %}">Добавить рецепт</a>
+                <a href="{% url 'my_recipes' %}">Мои рецепты</a>
+                <a href="{% url 'recipe_reviews' %}">Отзывы к моим рецептам</a>
+                <a href="{% url 'category_list' %}">Категории</a>
+            {% elif user.role == "enthusiast" %}
+                <a href="{% url 'favorite_list' %}">Моё избранное</a>
+                <a href="{% url 'my_comments' %}">Мои комментарии</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+    <main id="content" class="container">
+        {% for message in messages %}
+            <div class="message {{ message.tags }}" role="status">{{ message }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container site-footer">Вкус дома · Готовьте с удовольствием</footer>
+</body>
+</html>
