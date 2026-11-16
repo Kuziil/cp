@@ -13,8 +13,8 @@ class ProfileForm(forms.ModelForm):
             "email": "Электронная почта",
         }
 
+
 class RegestrationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = User
         fields = ["username", "email", "role"]
-

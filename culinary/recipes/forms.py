@@ -43,10 +43,12 @@ class CategoryForm(forms.ModelForm):
         fields = ["name"]
         labels = {"name": "Название категории"}
 
+
 class CommentForm(forms.ModelForm):
     class Meta:
         model = Comment
         fields = ["text"]
+
 
 class RecipeForm(forms.ModelForm):
     class Meta:

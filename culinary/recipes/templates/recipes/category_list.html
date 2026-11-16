@@ -1,9 +1,7 @@
 {% extends "recipes/base.html" %}
-
 {% block title %}Категории{% endblock %}
-
 {% block content %}
-<h1>Категории</h1>
+    <h1>Категории</h1>
     <p><a href="{% url 'category_create' %}">Добавить категорию</a></p>
     <ul>
         {% for category in categories %}

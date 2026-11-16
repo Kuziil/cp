@@ -5,28 +5,55 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('myapp1', '0004_mark'),
+        ("myapp1", "0004_mark"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='StudentDiscipline',
+            name="StudentDiscipline",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('discipline', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='myapp1.discipline')),
-                ('mark', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='myapp1.mark')),
-                ('student', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='myapp1.student')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "discipline",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="myapp1.discipline",
+                    ),
+                ),
+                (
+                    "mark",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT, to="myapp1.mark"
+                    ),
+                ),
+                (
+                    "student",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="myapp1.student"
+                    ),
+                ),
             ],
         ),
         migrations.AddField(
-            model_name='student',
-            name='disciplines',
-            field=models.ManyToManyField(through='myapp1.StudentDiscipline', to='myapp1.discipline'),
+            model_name="student",
+            name="disciplines",
+            field=models.ManyToManyField(
+                through="myapp1.StudentDiscipline", to="myapp1.discipline"
+            ),
         ),
         migrations.AddConstraint(
-            model_name='studentdiscipline',
-            constraint=models.UniqueConstraint(fields=('student', 'discipline'), name='unique_student_discipline'),
+            model_name="studentdiscipline",
+            constraint=models.UniqueConstraint(
+                fields=("student", "discipline"), name="unique_student_discipline"
+            ),
         ),
     ]

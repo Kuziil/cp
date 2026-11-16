@@ -1,16 +1,11 @@
 {% extends "recipes/base.html" %}
-
 {% block title %}Мои комментарии{% endblock %}
-
 {% block content %}
-<h1>Мои комментарии</h1>
-
+    <h1>Мои комментарии</h1>
     {% for comment in comments %}
         <article>
             <h2>
-                <a href="{% url 'recipe_detail' comment.recipe_id %}">
-                    {{ comment.recipe.title }}
-                </a>
+                <a href="{% url 'recipe_detail' comment.recipe_id %}">{{ comment.recipe.title }}</a>
             </h2>
             <p>{{ comment.created_at|date:"d.m.Y H:i" }}</p>
             {{ comment.text|linebreaks }}
@@ -18,7 +13,6 @@
     {% empty %}
         <p>Вы пока не оставили комментариев.</p>
     {% endfor %}
-
     <a href="{% url 'recipe_list' %}">Все рецепты</a>
     <a href="{% url 'favorite_list' %}">Моё избранное</a>
 {% endblock %}

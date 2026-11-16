@@ -1,33 +1,34 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Практическая работа</title>
-</head>
-<body>
-    <p>1. Студенты, родившиеся с 01.01.2026 по 01.06.2026, от младших к старшим</p>
-    {% for student in students1 %}
-        {{ student.last_name }} {{ student.first_name }} {{ student.patronymic }} {{ student.birth_date }}<br>
-    {% endfor %}
-
-    <p>2. Студенты с оценкой 2 по дисциплине «Языки программирования»</p>
-    {% for student in students2 %}
-        {{ student.last_name }} {{ student.first_name }} {{ student.patronymic }}<br>
-    {% endfor %}
-
-    <p>3. Количество студентов по каждой дисциплине</p>
-    {% for discipline in disciplines %}
-        {{ discipline.name }} {{ discipline.semester }} семестр — {{ discipline.student_count }}<br>
-    {% endfor %}
-
-    <p>4. Студенты, у которых есть оценка 2 и нет оценок 5</p>
-    {% for student in students4 %}
-        {{ student.last_name }} {{ student.first_name }} {{ student.patronymic }}<br>
-    {% endfor %}
-
-    <p>5. Студенты, изучающие более трёх дисциплин</p>
-    {% for student in students5 %}
-        {{ student.last_name }} {{ student.first_name }} {{ student.patronymic }} {{ student.discipline_count }}<br>
-    {% endfor %}
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <title>Практическая работа</title>
+    </head>
+    <body>
+        <p>1. Студенты, родившиеся с 01.01.2026 по 01.06.2026, от младших к старшим</p>
+        {% for student in students1 %}
+            {{ student.last_name }} {{ student.first_name }} {{ student.patronymic }} {{ student.birth_date }}
+            <br>
+        {% endfor %}
+        <p>2. Студенты с оценкой 2 по дисциплине «Языки программирования»</p>
+        {% for student in students2 %}
+            {{ student.last_name }} {{ student.first_name }} {{ student.patronymic }}
+            <br>
+        {% endfor %}
+        <p>3. Количество студентов по каждой дисциплине</p>
+        {% for discipline in disciplines %}
+            {{ discipline.name }} {{ discipline.semester }} семестр — {{ discipline.student_count }}
+            <br>
+        {% endfor %}
+        <p>4. Студенты, у которых есть оценка 2 и нет оценок 5</p>
+        {% for student in students4 %}
+            {{ student.last_name }} {{ student.first_name }} {{ student.patronymic }}
+            <br>
+        {% endfor %}
+        <p>5. Студенты, изучающие более трёх дисциплин</p>
+        {% for student in students5 %}
+            {{ student.last_name }} {{ student.first_name }} {{ student.patronymic }} {{ student.discipline_count }}
+            <br>
+        {% endfor %}
+    </body>
 </html>

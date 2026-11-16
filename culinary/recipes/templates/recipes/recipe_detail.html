@@ -1,25 +1,21 @@
 {% extends "recipes/base.html" %}
-
 {% block title %}{{ recipe.title }}{% endblock %}
-
 {% block content %}
-<a class="back-link" href="{% url 'recipe_list' %}">← Все рецепты</a>
-<header class="recipe-heading">
-    <p class="badge">{{ recipe.category.name }}</p>
-    <h1>{{ recipe.title }}</h1>
-    <p class="intro">{{ recipe.description }}</p>
-    <p class="meta">Автор: {{ recipe.author.username }} · {{ recipe.cooking_time }} мин.</p>
-</header>
+    <a class="back-link" href="{% url 'recipe_list' %}">← Все рецепты</a>
+    <header class="recipe-heading">
+        <p class="badge">{{ recipe.category.name }}</p>
+        <h1>{{ recipe.title }}</h1>
+        <p class="intro">{{ recipe.description }}</p>
+        <p class="meta">Автор: {{ recipe.author.username }} · {{ recipe.cooking_time }} мин.</p>
+    </header>
     {% if user.is_authenticated and user.role == "chef" and user.pk == recipe.author_id %}
         <p>
-            <a href="{% url 'recipe_edit' recipe.pk %}">
-                Редактировать рецепт
-            </a>
+            <a href="{% url 'recipe_edit' recipe.pk %}">Редактировать рецепт</a>
         </p>
     {% endif %}
-
     <div class="recipe-layout">
-        <section class="recipe-section ingredients" aria-labelledby="ingredients-title">
+        <section class="recipe-section ingredients"
+                 aria-labelledby="ingredients-title">
             <h2 id="ingredients-title">Ингредиенты</h2>
             {{ recipe.ingredients|linebreaks }}
         </section>
@@ -28,11 +24,9 @@
             {{ recipe.steps|linebreaks }}
         </section>
     </div>
-
     {% if can_comment %}
         <form method="post" action="{% url 'toggle_favorite' recipe.pk %}">
             {% csrf_token %}
-
             <button type="submit">
                 {% if is_favorite %}
                     Удалить из избранного
@@ -42,11 +36,9 @@
             </button>
         </form>
     {% endif %}
-
     <h2>Комментарии</h2>
     {% if can_comment %}
         <h3>Оставить комментарий</h3>
-
         <form method="post">
             {% csrf_token %}
             {{ form.as_p }}
@@ -57,9 +49,7 @@
     {% else %}
         <p>
             Чтобы оставить комментарий,
-            <a href="{% url 'login' %}?next={{ request.path|urlencode }}">
-                Войдите
-            </a>
+            <a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите</a>
         </p>
     {% endif %}
     {% for comment in comments %}
@@ -68,7 +58,6 @@
                 <strong>{{ comment.author.username }}</strong>
                 - {{ comment.created_at|date:"d.m.Y H:i" }}
             </p>
-
             {{ comment.text|linebreaks }}
         </article>
     {% empty %}

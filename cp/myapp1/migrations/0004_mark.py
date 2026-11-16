@@ -4,17 +4,38 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('myapp1', '0003_discipline'),
+        ("myapp1", "0003_discipline"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Mark',
+            name="Mark",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('value', models.CharField(choices=[('2', 'Неудовлетворительно'), ('3', 'Удовлетворительно'), ('4', 'Хорошо'), ('5', 'Отлично'), ('passed', 'Зачтено'), ('failed', 'Не зачтено'), ('not_attested', 'Не аттестовано')], max_length=12)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "value",
+                    models.CharField(
+                        choices=[
+                            ("2", "Неудовлетворительно"),
+                            ("3", "Удовлетворительно"),
+                            ("4", "Хорошо"),
+                            ("5", "Отлично"),
+                            ("passed", "Зачтено"),
+                            ("failed", "Не зачтено"),
+                            ("not_attested", "Не аттестовано"),
+                        ],
+                        max_length=12,
+                    ),
+                ),
             ],
         ),
     ]

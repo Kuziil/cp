@@ -16,4 +16,3 @@ urlpatterns = [
     path("recipes/create/", views.recipe_create, name="recipe_create"),
     path("recipes/<int:pk>/edit/", views.recipe_edit, name="recipe_edit"),
 ]
-

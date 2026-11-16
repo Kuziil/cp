@@ -5,6 +5,7 @@ import smtplib
 
 logger = logging.getLogger(__name__)
 
+
 def send_notification(subject, message, recipient):
     if not recipient:
         return
@@ -20,10 +21,11 @@ def send_notification(subject, message, recipient):
     except (smtplib.SMTPException, OSError):
         logger.exception("Не удалось отправить email-уведомление")
 
+
 def notify_recipe_created(recipe):
     send_notification(
         subject="Рецепт добавлен",
-        message=f'Ваш рецепт «{recipe.title}» опубликован на сайте.',
+        message=f"Ваш рецепт «{recipe.title}» опубликован на сайте.",
         recipient=recipe.author.email,
     )
 
@@ -32,9 +34,9 @@ def notify_new_comment(comment):
     send_notification(
         subject="Новый комментарий к вашему рецепту",
         message=(
-            f'К рецепту «{comment.recipe.title}» добавлен комментарий.\n\n'
-            f'Автор: {comment.author.username}\n'
-            f'{comment.text}'
+            f"К рецепту «{comment.recipe.title}» добавлен комментарий.\n\n"
+            f"Автор: {comment.author.username}\n"
+            f"{comment.text}"
         ),
         recipient=comment.recipe.author.email,
     )

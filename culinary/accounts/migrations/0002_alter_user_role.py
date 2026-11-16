@@ -4,15 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0001_initial'),
+        ("accounts", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='user',
-            name='role',
-            field=models.CharField(choices=[('chef', 'Шеф-повар'), ('enthusiast', 'Любитель кулинарии')], default='enthusiast', max_length=10, verbose_name='Роль'),
+            model_name="user",
+            name="role",
+            field=models.CharField(
+                choices=[("chef", "Шеф-повар"), ("enthusiast", "Любитель кулинарии")],
+                default="enthusiast",
+                max_length=10,
+                verbose_name="Роль",
+            ),
         ),
     ]

@@ -1,23 +1,16 @@
 {% extends "recipes/base.html" %}
-
 {% block title %}Вход{% endblock %}
-
 {% block content %}
-<h1>Вход</h1>
-
+    <h1>Вход</h1>
     <form method="post">
         {% csrf_token %}
-
         {{ form.as_p }}
-
         <input type="hidden" name="next" value="{{ next }}">
         <button type="submit">Войти</button>
     </form>
-
     <p>
         Нет аккаунта?
         <a href="{% url 'register' %}">Зарегистрироваться</a>
     </p>
-
     <a href="{% url 'recipe_list' %}">К рецептам</a>
 {% endblock %}

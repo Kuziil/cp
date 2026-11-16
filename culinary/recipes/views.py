@@ -10,6 +10,7 @@ from .models import Category, Comment, Recipe, Favorite
 from .notifications import notify_recipe_created, notify_new_comment
 # Create your views here.
 
+
 def feedback(request):
     if request.method == "POST":
         form = FeedbackForm(request.POST)
@@ -26,13 +27,15 @@ def feedback(request):
 @login_required
 def recipe_reviews(request):
     if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden(
-            "Отзывы к своим рецептам доступны шеф-поварам."
-        )
+        return HttpResponseForbidden("Отзывы к своим рецептам доступны шеф-поварам.")
 
-    comments = Comment.objects.filter(
-        recipe__author=request.user,
-    ).select_related("recipe", "author").order_by("-created_at", "-pk")
+    comments = (
+        Comment.objects.filter(
+            recipe__author=request.user,
+        )
+        .select_related("recipe", "author")
+        .order_by("-created_at", "-pk")
+    )
 
     return render(
         request,
@@ -44,12 +47,11 @@ def recipe_reviews(request):
 @login_required
 def my_comments(request):
     if request.user.role != User.Role.ENTHUSIAST:
-        return HttpResponseForbidden(
-            "Эта страница доступна любителям кулинарии."
-        )
+        return HttpResponseForbidden("Эта страница доступна любителям кулинарии.")
 
     comments = request.user.comments.select_related("recipe").order_by(
-        "-created_at", "-pk",
+        "-created_at",
+        "-pk",
     )
     return render(
         request,
@@ -138,11 +140,11 @@ def recipe_list(request):
         {"recipes": recipes, "filter_form": filter_form},
     )
 
+
 def recipe_detail(request, pk):
     recipe = get_object_or_404(Recipe, pk=pk)
     can_comment = (
-        request.user.is_authenticated
-        and request.user.role == User.Role.ENTHUSIAST
+        request.user.is_authenticated and request.user.role == User.Role.ENTHUSIAST
     )
 
     if request.method == "POST":
@@ -158,7 +160,7 @@ def recipe_detail(request, pk):
             comment.author = request.user
             comment.recipe = recipe
             comment.save()
-            
+
             notify_new_comment(comment)
 
             return redirect("recipe_detail", pk=recipe.pk)
@@ -187,16 +189,15 @@ def recipe_detail(request, pk):
         },
     )
 
+
 @login_required
 @require_POST
 def toggle_favorite(request, pk):
     recipe = get_object_or_404(Recipe, pk=pk)
 
     if request.user.role != User.Role.ENTHUSIAST:
-        return HttpResponseForbidden(
-            "Избранное доступно любителям кулинарии."
-        )
-    
+        return HttpResponseForbidden("Избранное доступно любителям кулинарии.")
+
     favorite, created = Favorite.objects.get_or_create(
         user=request.user,
         recipe=recipe,
@@ -207,35 +208,38 @@ def toggle_favorite(request, pk):
 
     return redirect("recipe_detail", pk=recipe.pk)
 
+
 @login_required
 def favorite_list(request):
     if request.user.role != User.Role.ENTHUSIAST:
-        return HttpResponseForbidden(
-            "Избранное доступно любителям кулинарии."
+        return HttpResponseForbidden("Избранное доступно любителям кулинарии.")
+    recipes = (
+        Recipe.objects.filter(
+            favorites__user=request.user,
         )
-    recipes = Recipe.objects.filter(
-        favorites__user=request.user,
-    ).select_related("author", "category").order_by("title")
+        .select_related("author", "category")
+        .order_by("title")
+    )
 
     return render(
         request,
         "recipes/recipe_list.html",
-        {
-            "recipes": recipes,
-            "page_title": "Мои избранные рецепты"
-        },
+        {"recipes": recipes, "page_title": "Мои избранные рецепты"},
     )
+
 
 @login_required
 def my_recipes(request):
     if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden(
-            "Эта страница доступна шеф-поварам."
-        )
+        return HttpResponseForbidden("Эта страница доступна шеф-поварам.")
 
-    recipes = Recipe.objects.filter(
-        author=request.user,
-    ).select_related("author", "category").order_by("title")
+    recipes = (
+        Recipe.objects.filter(
+            author=request.user,
+        )
+        .select_related("author", "category")
+        .order_by("title")
+    )
 
     return render(
         request,
@@ -250,9 +254,7 @@ def my_recipes(request):
 @login_required
 def recipe_create(request):
     if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden(
-            "Добавлять рецепт могут только шеф-повара."
-        )
+        return HttpResponseForbidden("Добавлять рецепт могут только шеф-повара.")
 
     if request.method == "POST":
         form = RecipeForm(request.POST)
@@ -268,20 +270,14 @@ def recipe_create(request):
     else:
         form = RecipeForm()
 
-    return render(
-        request,
-        "recipes/recipe_form.html",
-        {"form": form}
-    )
+    return render(request, "recipes/recipe_form.html", {"form": form})
+
 
 @login_required
 def recipe_edit(request, pk):
     recipe = get_object_or_404(Recipe, pk=pk)
 
-    if (
-        request.user.role != User.Role.CHEF
-        or recipe.author_id != request.user.pk
-    ):
+    if request.user.role != User.Role.CHEF or recipe.author_id != request.user.pk:
         return HttpResponseForbidden(
             "Редактировать рецепт может только его автор с ролью шеф-повара."
         )

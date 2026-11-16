@@ -1,22 +1,17 @@
 {% extends "recipes/base.html" %}
-
 {% block title %}{{ page_title|default:"Добавить рецепт" }}{% endblock %}
-
 {% block content %}
-<div class="recipe-editor">
-<h1>{{ page_title|default:"Добавить рецепт" }}</h1>
-
-    <p class="intro">Поделитесь любимым блюдом: укажите ингредиенты и опишите приготовление.</p>
-    <p class="editor-tip">Совет: записывайте каждый ингредиент и каждый шаг с новой строки — так рецепт будет удобнее читать.</p>
-
-    <form class="recipe-form" method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <div class="form-actions">
-            <button type="submit">Сохранить</button>
-            <a href="{% url 'recipe_list' %}">К рецептам</a>
-        </div>
-    </form>
-
-</div>
+    <div class="recipe-editor">
+        <h1>{{ page_title|default:"Добавить рецепт" }}</h1>
+        <p class="intro">Поделитесь любимым блюдом: укажите ингредиенты и опишите приготовление.</p>
+        <p class="editor-tip">Совет: записывайте каждый ингредиент и каждый шаг с новой строки — так рецепт будет удобнее читать.</p>
+        <form class="recipe-form" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit">Сохранить</button>
+                <a href="{% url 'recipe_list' %}">К рецептам</a>
+            </div>
+        </form>
+    </div>
 {% endblock %}

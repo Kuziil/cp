@@ -1,16 +1,12 @@
 {% extends "recipes/base.html" %}
-
 {% block title %}Обратная связь{% endblock %}
-
 {% block content %}
-<h1>Обратная связь</h1>
+    <h1>Обратная связь</h1>
     <p>Отправьте отзыв о сайте или рецептах.</p>
-
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Отправить</button>
     </form>
-
     <a href="{% url 'recipe_list' %}">К рецептам</a>
 {% endblock %}

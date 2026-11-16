@@ -1,11 +1,8 @@
 {% extends "recipes/base.html" %}
-
 {% block title %}{{ page_title|default:"Кулинарные рецепты" }}{% endblock %}
-
 {% block content %}
-<h1>{{ page_title|default:"Кулинарные рецепты" }}</h1>
+    <h1>{{ page_title|default:"Кулинарные рецепты" }}</h1>
     <p class="intro">Находите любимые блюда и вдохновение для домашней кухни.</p>
-
     {% if filter_form %}
         <form class="filter-form" method="get" action="{% url 'recipe_list' %}">
             {{ filter_form.as_p }}
@@ -13,22 +10,19 @@
             <a href="{% url 'recipe_list' %}">Сбросить</a>
         </form>
     {% endif %}
-
     <div class="recipe-grid">
-    {% for recipe in recipes %}
-        <article class="recipe-card">
-            <h2>
-                <a href="{% url 'recipe_detail' recipe.pk %}">
-                    {{ recipe.title }}
-                </a>
-            </h2>
-            <p>{{ recipe.description|truncatewords:30 }}</p>
-            <p class="badge">{{ recipe.category.name }}</p>
-            <p class="meta">Автор — {{ recipe.author.username }}</p>
-            <p class="meta">Время приготовления — {{ recipe.cooking_time }} мин.</p>
-        </article>
-    {% empty %}
-        <p class="empty-state">Здесь пока нет рецептов. Попробуйте изменить фильтры или загляните позже.</p>
-    {% endfor %}
+        {% for recipe in recipes %}
+            <article class="recipe-card">
+                <h2>
+                    <a href="{% url 'recipe_detail' recipe.pk %}">{{ recipe.title }}</a>
+                </h2>
+                <p>{{ recipe.description|truncatewords:30 }}</p>
+                <p class="badge">{{ recipe.category.name }}</p>
+                <p class="meta">Автор — {{ recipe.author.username }}</p>
+                <p class="meta">Время приготовления — {{ recipe.cooking_time }} мин.</p>
+            </article>
+        {% empty %}
+            <p class="empty-state">Здесь пока нет рецептов. Попробуйте изменить фильтры или загляните позже.</p>
+        {% endfor %}
     </div>
 {% endblock %}

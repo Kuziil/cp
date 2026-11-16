@@ -1,15 +1,11 @@
 {% extends "recipes/base.html" %}
-
 {% block title %}Мой профиль{% endblock %}
-
 {% block content %}
-<h1>Мой профиль</h1>
-
+    <h1>Мой профиль</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Сохранить</button>
     </form>
-
     <a href="{% url 'recipe_list' %}">К рецептам</a>
 {% endblock %}

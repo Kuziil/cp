@@ -105,7 +105,9 @@ def main():
         # Проверяем роли до наполнения, чтобы не использовать случайно
         # существующие аккаунты с такими же именами и другим назначением.
         if chef.role != User.Role.CHEF or reader.role != User.Role.ENTHUSIAST:
-            raise ValueError("Имена demo_chef или demo_reader заняты пользователями с другими ролями.")
+            raise ValueError(
+                "Имена demo_chef или demo_reader заняты пользователями с другими ролями."
+            )
 
         # Словари содержат значения будущих полей Recipe.
         recipes_data = [
