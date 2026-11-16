@@ -3,7 +3,6 @@ from django.core import mail
 from django.urls import reverse
 
 from accounts.models import User
-from cp.cp.settings import MAILERS
 from .models import Category, Recipe
 
 # Create your tests here.
@@ -43,4 +42,5 @@ class RecipeTests(TestCase):
         self.assertEqual(Recipe.objects.count(), 1)
 
         recipe = Recipe.objects.get()
-        re
+        self.assertEqual(recipe.author, self.chef)
+        self.assertRedirects(response, reverse("recipe_detail", args=[recipe.pk]))
