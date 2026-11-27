@@ -1,6 +1,7 @@
 """Тестовое наполнение. Запуск из culinary: python seed_demo.py.
 
-Повторный запуск добавляет только недостающие записи.
+Повторный запуск добавляет недостающие записи и подтверждает demo_chef.
+demo_pending_chef создаётся без подтверждения, его статус меняется через админку.
 Пароль новых тестовых пользователей: CulinaryDemo2026!
 """
 
@@ -84,6 +85,16 @@ def main():
                 "first_name": "Анна",
                 "email": "chef@example.com",
                 "role": User.Role.CHEF,
+                "is_confirmed": True,
+            },
+        )
+        pending_chef, pending_chef_created = User.objects.get_or_create(
+            username="demo_pending_chef",
+            defaults={
+                "first_name": "Ольга",
+                "email": "pending-chef@example.com",
+                "role": User.Role.CHEF,
+                "is_confirmed": False,
             },
         )
         reader, reader_created = User.objects.get_or_create(
@@ -95,19 +106,26 @@ def main():
             },
         )
 
-        for user, created in [(chef, chef_created), (reader, reader_created)]:
+        demo_users = (
+            (chef, chef_created, User.Role.CHEF),
+            (pending_chef, pending_chef_created, User.Role.CHEF),
+            (reader, reader_created, User.Role.ENTHUSIAST),
+        )
+        for user, created, expected_role in demo_users:
+            if user.role != expected_role or user.is_staff or user.is_superuser:
+                raise ValueError(
+                    f"Имя {user.username} занято аккаунтом с другим назначением."
+                )
             if created:
                 # set_password сохраняет хеш пароля вместо открытого текста.
                 user.set_password(password)
                 user.full_clean()
                 user.save()
 
-        # Проверяем роли до наполнения, чтобы не использовать случайно
-        # существующие аккаунты с такими же именами и другим назначением.
-        if chef.role != User.Role.CHEF or reader.role != User.Role.ENTHUSIAST:
-            raise ValueError(
-                "Имена demo_chef или demo_reader заняты пользователями с другими ролями."
-            )
+        # Подтверждаем и demo_chef, созданного до появления статуса.
+        if not chef.is_confirmed:
+            chef.is_confirmed = True
+            chef.save(update_fields=["is_confirmed"])
 
         # Словари содержат значения будущих полей Recipe.
         recipes_data = [
@@ -180,7 +198,10 @@ def main():
 
     print(f"Наполнение завершено. Новых рецептов: {created_recipes}.")
     print(f"Новых обращений: {created_feedback}.")
-    print("Тестовые аккаунты: demo_chef и demo_reader.")
+    print(f"Подтверждённый шеф: {chef.username}.")
+    pending_status = "подтверждён" if pending_chef.is_confirmed else "ждёт подтверждения"
+    print(f"Шеф для демонстрации подтверждения: {pending_chef.username} ({pending_status}).")
+    print(f"Любитель кулинарии: {reader.username}.")
     print("Пароль новых аккаунтов: CulinaryDemo2026!")
     print("Для входа в админку используйте своего суперпользователя.")
 

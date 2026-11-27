@@ -60,3 +60,30 @@ class RecipeTests(TestCase):
         for view in ("recipe_create", "recipe_reviews"):
             with self.subTest(view=view):
                 self.assertEqual(self.client.get(reverse(view)).status_code, 200)
+
+    def test_edit_requires_confirmed_chef_and_recipe_ownership(self):
+        other_chef = User.objects.create_user(
+            username="other_chef",
+            role=User.Role.CHEF,
+            is_confirmed=True,
+        )
+        recipe = Recipe.objects.create(
+            title="Омлет",
+            description="Быстрый завтрак",
+            ingredients="Два яйца",
+            steps="Взбить и приготовить",
+            cooking_time=10,
+            category=self.category,
+            author=self.chef,
+        )
+        edit_url = reverse("recipe_edit", args=[recipe.pk])
+
+        self.client.force_login(other_chef)
+        self.assertEqual(self.client.get(edit_url).status_code, 403)
+
+        self.client.force_login(self.chef)
+        self.assertEqual(self.client.get(edit_url).status_code, 200)
+
+        self.chef.is_confirmed = False
+        self.chef.save(update_fields=["is_confirmed"])
+        self.assertEqual(self.client.get(edit_url).status_code, 403)
