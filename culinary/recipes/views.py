@@ -26,8 +26,10 @@ def feedback(request):
 
 @login_required
 def recipe_reviews(request):
-    if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden("Отзывы к своим рецептам доступны шеф-поварам.")
+    if not request.user.is_confirmed_chef:
+        return HttpResponseForbidden(
+            "Отзывы к своим рецептам доступны подтверждённым шеф-поварам."
+        )
 
     comments = (
         Comment.objects.filter(
@@ -62,8 +64,10 @@ def my_comments(request):
 
 @login_required
 def category_list(request):
-    if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden("Управление категориями доступно шеф-поварам.")
+    if not request.user.is_confirmed_chef:
+        return HttpResponseForbidden(
+            "Управление категориями доступно подтверждённым шеф-поварам."
+        )
 
     categories = Category.objects.order_by("name")
     return render(request, "recipes/category_list.html", {"categories": categories})
@@ -71,8 +75,10 @@ def category_list(request):
 
 @login_required
 def category_create(request):
-    if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden("Управление категориями доступно шеф-поварам.")
+    if not request.user.is_confirmed_chef:
+        return HttpResponseForbidden(
+            "Управление категориями доступно подтверждённым шеф-поварам."
+        )
 
     if request.method == "POST":
         form = CategoryForm(request.POST)
@@ -91,8 +97,10 @@ def category_create(request):
 
 @login_required
 def category_edit(request, pk):
-    if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden("Управление категориями доступно шеф-поварам.")
+    if not request.user.is_confirmed_chef:
+        return HttpResponseForbidden(
+            "Управление категориями доступно подтверждённым шеф-поварам."
+        )
 
     category = get_object_or_404(Category, pk=pk)
     if request.method == "POST":
@@ -230,8 +238,8 @@ def favorite_list(request):
 
 @login_required
 def my_recipes(request):
-    if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden("Эта страница доступна шеф-поварам.")
+    if not request.user.is_confirmed_chef:
+        return HttpResponseForbidden("Эта страница доступна подтверждённым шеф-поварам.")
 
     recipes = (
         Recipe.objects.filter(
@@ -253,8 +261,10 @@ def my_recipes(request):
 
 @login_required
 def recipe_create(request):
-    if request.user.role != User.Role.CHEF:
-        return HttpResponseForbidden("Добавлять рецепт могут только шеф-повара.")
+    if not request.user.is_confirmed_chef:
+        return HttpResponseForbidden(
+            "Добавлять рецепты могут только подтверждённые шеф-повара."
+        )
 
     if request.method == "POST":
         form = RecipeForm(request.POST)
@@ -277,9 +287,10 @@ def recipe_create(request):
 def recipe_edit(request, pk):
     recipe = get_object_or_404(Recipe, pk=pk)
 
-    if request.user.role != User.Role.CHEF or recipe.author_id != request.user.pk:
+    if not request.user.is_confirmed_chef or recipe.author_id != request.user.pk:
         return HttpResponseForbidden(
-            "Редактировать рецепт может только его автор с ролью шеф-повара."
+            "Редактировать рецепт может только его автор со статусом "
+            "подтверждённого шеф-повара."
         )
 
     if request.method == "POST":

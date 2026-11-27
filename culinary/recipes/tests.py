@@ -21,6 +21,7 @@ class RecipeTests(TestCase):
             username="test_chef",
             email="chef@example.com",
             role=User.Role.CHEF,
+            is_confirmed=True,
         )
         self.category = Category.objects.create(name="Завтраки")
 
@@ -44,3 +45,18 @@ class RecipeTests(TestCase):
         recipe = Recipe.objects.get()
         self.assertEqual(recipe.author, self.chef)
         self.assertRedirects(response, reverse("recipe_detail", args=[recipe.pk]))
+
+    def test_chef_access_changes_after_confirmation(self):
+        chef = User.objects.create_user(username="pending_chef", role=User.Role.CHEF)
+        self.client.force_login(chef)
+
+        for view in ("recipe_create", "recipe_reviews"):
+            with self.subTest(view=view):
+                self.assertEqual(self.client.get(reverse(view)).status_code, 403)
+
+        chef.is_confirmed = True
+        chef.save(update_fields=["is_confirmed"])
+
+        for view in ("recipe_create", "recipe_reviews"):
+            with self.subTest(view=view):
+                self.assertEqual(self.client.get(reverse(view)).status_code, 200)

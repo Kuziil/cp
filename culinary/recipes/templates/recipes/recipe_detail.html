@@ -8,7 +8,7 @@
         <p class="intro">{{ recipe.description }}</p>
         <p class="meta">Автор: {{ recipe.author.username }} · {{ recipe.cooking_time }} мин.</p>
     </header>
-    {% if user.is_authenticated and user.role == "chef" and user.pk == recipe.author_id %}
+    {% if user.is_authenticated and user.is_confirmed_chef and user.pk == recipe.author_id %}
         <p>
             <a href="{% url 'recipe_edit' recipe.pk %}">Редактировать рецепт</a>
         </p>

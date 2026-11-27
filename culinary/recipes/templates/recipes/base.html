@@ -30,7 +30,7 @@
         </header>
         {% if user.is_authenticated %}
             <nav class="container personal-nav" aria-label="Личный кабинет">
-                {% if user.role == "chef" %}
+                {% if user.is_confirmed_chef %}
                     <a href="{% url 'recipe_create' %}">Добавить рецепт</a>
                     <a href="{% url 'my_recipes' %}">Мои рецепты</a>
                     <a href="{% url 'recipe_reviews' %}">Отзывы к моим рецептам</a>

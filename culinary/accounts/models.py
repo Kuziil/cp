@@ -13,3 +13,12 @@ class User(AbstractUser):
         choices=Role.choices,
         default=Role.ENTHUSIAST,
     )
+
+    is_confirmed = models.BooleanField(
+        verbose_name="Регистрация подтверждена",
+        default=False,
+    )
+
+    @property
+    def is_confirmed_chef(self):
+        return self.role == self.Role.CHEF and self.is_confirmed
